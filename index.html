@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUMAN CARWASH - Breath Space for Body & Mind</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #2C7A7B 0%, #1A5F5F 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .logo {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-circle {
+            width: 80px;
+            height: 80px;
+            border: 3px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            letter-spacing: -2px;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: normal;
+            letter-spacing: 3px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+
+        .hero-headline {
+            font-size: 64px;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+            animation: fadeInUp 0.8s ease-out;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-subheadline {
+            font-size: 28px;
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: #B8E6E6;
+            animation: fadeInUp 1s ease-out;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Program Type */
+        .program-type {
+            text-align: center;
+            font-size: 22px;
+            color: #B8E6E6;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            background: #C6F432;
+            color: #1A5F5F;
+            border: none;
+            padding: 22px 70px;
+            font-size: 26px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 35px rgba(198, 244, 50, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeInUp 1.4s ease-out, pulse 2.5s infinite;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 45px rgba(198, 244, 50, 0.6);
+            background: #B8E027;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 38px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        /* Features */
+        .features {
+            text-align: center;
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .feature-list {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .feature-item {
+            font-size: 22px;
+            color: #B8E6E6;
+            font-weight: 500;
+        }
+
+        .feature-item::before {
+            content: "• ";
+            color: #C6F432;
+            font-size: 28px;
+        }
+
+        /* Details Section */
+        .details {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(255,255,255,0.08);
+            margin: 60px 0;
+        }
+
+        .details-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .detail-box {
+            padding: 20px;
+        }
+
+        .detail-box h4 {
+            font-size: 20px;
+            color: #C6F432;
+            margin-bottom: 10px;
+        }
+
+        .detail-box p {
+            font-size: 17px;
+            color: #E0F2F2;
+            line-height: 1.6;
+        }
+
+        .price-section {
+            margin-top: 50px;
+        }
+
+        .price {
+            font-size: 48px;
+            font-weight: bold;
+            color: #C6F432;
+            margin: 20px 0;
+        }
+
+        .price-note {
+            font-size: 18px;
+            color: #B8E6E6;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            animation: fadeIn 0.3s ease-out;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #2C7A7B 0%, #1A5F5F 100%);
+            margin: 3% auto;
+            padding: 50px;
+            border: 3px solid #C6F432;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: slideDown 0.4s ease-out;
+            position: relative;
+        }
+
+        .close {
+            color: #C6F432;
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            color: #B8E027;
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 38px;
+            font-weight: 700;
+            color: #C6F432;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #E0F2F2;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid rgba(198, 244, 50, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #C6F432;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: #C6F432;
+            color: #1A5F5F;
+            border: none;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: 900;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            box-shadow: 0 8px 25px rgba(198, 244, 50, 0.4);
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(198, 244, 50, 0.6);
+            background: #B8E027;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(0,0,0,0.3);
+            margin-top: 80px;
+        }
+
+        footer p {
+            font-size: 16px;
+            color: #B8E6E6;
+            margin: 5px 0;
+        }
+
+        .star {
+            color: #C6F432;
+            font-size: 30px;
+            margin-top: 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-headline {
+                font-size: 38px;
+                line-height: 1.2;
+            }
+
+            .hero-subheadline {
+                font-size: 20px;
+            }
+
+            .cta-button {
+                font-size: 20px;
+                padding: 18px 50px;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+                margin: 10% auto;
+            }
+
+            .modal-title {
+                font-size: 28px;
+            }
+
+            .price {
+                font-size: 38px;
+            }
+
+            .feature-list {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-circle">H</div>
+                <div class="logo-text">HUMAN CARWASH</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-headline">
+                    FEELING EXHAUSTED<br>ISN'T WEAKNESS
+                </h1>
+                <p class="hero-subheadline">It's a sign you need a different path</p>
+            </div>
+        </section>
+
+        <!-- Program Type & CTA -->
+        <section style="text-align: center; padding: 20px;">
+            <p class="program-type">Meditation & Mindfulness Program</p>
+            <button class="cta-button" onclick="openModal()">START NOW</button>
+        </section>
+
+        <!-- What's Included -->
+        <section class="features">
+            <h2 class="section-title">What's Included</h2>
+            <div class="feature-list">
+                <div class="feature-item">Breath Therapy</div>
+                <div class="feature-item">Mindfulness</div>
+                <div class="feature-item">Deep Recovery</div>
+            </div>
+        </section>
+
+        <!-- Program Details -->
+        <section class="details">
+            <div class="details-content">
+                <h2 class="section-title">3-Month Recovery Journey</h2>
+                
+                <div class="details-grid">
+                    <div class="detail-box">
+                        <h4>Small Group</h4>
+                        <p>4-5 people for personalized attention</p>
+                    </div>
+                    
+                    <div class="detail-box">
+                        <h4>Expert Guidance</h4>
+                        <p>Tailored support for your unique needs</p>
+                    </div>
+                    
+                    <div class="detail-box">
+                        <h4>Proven Methods</h4>
+                        <p>Science-backed recovery techniques</p>
+                    </div>
+                </div>
+
+                <div class="price-section">
+                    <div class="price">€795</div>
+                    <p class="price-note">Starting January 2025 • Limited Spots</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section style="text-align: center; padding: 40px 20px 80px;">
+            <button class="cta-button" onclick="openModal()">RESERVE YOUR SPOT</button>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>HUMAN CARWASH</strong></p>
+            <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="244d4a424b644c5149454a4745565345574c0a4941">[email&#160;protected]</a></p>
+            <div class="star">★</div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 class="modal-title">Begin Your Journey</h2>
+            
+            <form action="https://formsubmit.co/abc380264@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="🌿 New HUMAN CARWASH Registration">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="https://abc380264-cyber.github.io/Carwash/#success">
+                <input type="text" name="_honey" style="display:none">
+                
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" name="Name" required placeholder="Full Name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="Email" required placeholder="your@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="Phone" required placeholder="+31 6 1234 5678">
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="Age" placeholder="Your Age">
+                </div>
+                
+                <div class="form-group">
+                    <label for="situation">What Brings You Here? *</label>
+                    <textarea id="situation" name="Current_Situation" required placeholder="Tell us a little about what you're experiencing..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="expectations">What Are You Hoping to Achieve?</label>
+                    <textarea id="expectations" name="Expectations" placeholder="Your goals and expectations..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-button">SUBMIT & BEGIN</button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 20px; color: #B8E6E6; font-size: 14px;">We'll contact you within 24 hours</p>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        function openModal() {
+            document.getElementById('contactModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('contactModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Success message handler
+        window.addEventListener('load', function() {
+            if (window.location.hash === '#success') {
+                alert('�
